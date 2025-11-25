@@ -1,0 +1,365 @@
+=<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVADUO</title>
+
+    <!-- Fonte moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Orbitron", sans-serif;
+        }
+
+        body{
+            background:#0a0e17;
+            color:#fff;
+            overflow-x:hidden;
+        }
+
+        /* ---------------------- WELCOME PAGE ---------------------- */
+        #welcome-page{
+            height:100vh;
+            width:100%;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+            background:linear-gradient(180deg,#06101f,#0b1428);
+        }
+
+        .welcome-logo{
+            font-size:55px;
+            color:#5eb8ff;
+            font-weight:700;
+            text-shadow:0 0 18px #4ea8ff;
+            margin-bottom:20px;
+            letter-spacing:4px;
+        }
+
+        .welcome-btn{
+            margin-top:30px;
+            padding:14px 35px;
+            border:none;
+            font-size:18px;
+            background:#5eb8ff22;
+            color:#5eb8ff;
+            border-radius:10px;
+            cursor:pointer;
+            transition:.3s;
+            backdrop-filter:blur(8px);
+        }
+
+        .welcome-btn:hover{
+            background:#5eb8ff44;
+            transform:scale(1.05);
+        }
+
+        /* ---------------------- HOVER ZONE ---------------------- */
+        #hover-zone{
+            position:fixed;
+            left:0;
+            top:0;
+            width:35px;
+            height:100vh;
+            z-index:300;
+        }
+
+        /* ---------------------- SIDEBAR ---------------------- */
+        #sidebar{
+            position:fixed;
+            top:0;
+            left:-240px;
+            width:260px;
+            height:100%;
+            background:rgba(20,20,25,0.92);
+            backdrop-filter:blur(12px);
+            border-right:1px solid #1f1f1f;
+            transition:.35s ease;
+            padding-top:20px;
+            z-index:200;
+            box-shadow:0 0 25px rgba(126,200,255,.15);
+        }
+
+        /* borda sempre visível */
+        #sidebar::after{
+            content:"";
+            position:absolute;
+            right:-3px;
+            top:0;
+            width:3px;
+            height:100%;
+            background:#7ec8ff55;
+            box-shadow:0 0 10px #7ec8ff;
+        }
+
+        #sidebar.open{
+            left:0;
+        }
+
+        .logo{
+            text-align:center;
+            font-size:30px;
+            color:#5eb8ff;
+            text-shadow:0 0 15px #4ea8ff;
+            margin-bottom:20px;
+        }
+
+        .sidebar-divider{
+            width:80%;
+            height:1px;
+            background:#1f1f1f;
+            margin:10px auto 20px auto;
+        }
+
+        #sidebar ul{
+            list-style:none;
+            margin-top:10px;
+            padding-left:0;
+        }
+
+        #sidebar ul li{
+            padding:15px 25px;
+            font-size:18px;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            gap:15px;
+            opacity:0;
+            transform:translateX(-20px);
+            transition:.3s;
+        }
+
+        #sidebar.open ul li{
+            opacity:1;
+            transform:translateX(0);
+        }
+
+        #sidebar ul li:hover{
+            background:#141418;
+            color:#5eb8ff;
+            text-shadow:0 0 8px #5eb8ff;
+        }
+
+        /* ---------------------- CONTENT ---------------------- */
+        #content{
+            padding:70px 7%;
+            width:100%;
+            max-width:900px;
+            margin:auto;
+            display:none; /* escondido até sair do welcome */
+        }
+
+        .page{
+            opacity:0;
+            visibility:hidden;
+            position:absolute;
+            width:100%;
+            transition:.45s ease;
+            transform:translateY(20px);
+        }
+
+        .page.active{
+            opacity:1;
+            visibility:visible;
+            position:relative;
+            transform:translateY(0);
+        }
+
+        .title{
+            font-size:38px;
+            margin-bottom:10px;
+            color:#78c6ff;
+            text-shadow:0 0 10px #4ea8ff;
+        }
+
+        .section-divider{
+            width:100%;
+            height:2px;
+            background:#1b1f2a;
+            margin:20px 0 35px 0;
+        }
+
+        .subtitle{
+            font-size:18px;
+            opacity:.8;
+            margin-bottom:35px;
+        }
+
+        .card-wrapper{
+            background:#111722;
+            padding:25px;
+            border-radius:16px;
+            border:1px solid #1f2735;
+            box-shadow:0 0 15px rgba(100,150,255,.1);
+            margin-bottom:40px;
+        }
+
+        .card{
+            background:#161b28;
+            padding:18px;
+            border-radius:12px;
+            border:1px solid #222;
+            margin:18px 0;
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+            box-shadow:0 0 15px rgba(126,200,255,.25);
+            border-color:#7ec8ff;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- PAGINA DE BOAS-VINDAS -->
+<div id="welcome-page">
+    <div class="welcome-logo">N O V A D U O</div>
+    <p style="font-size:18px;opacity:.8;max-width:600px;">
+        Criatividade, tecnologia e design unificados em um só lugar.
+    </p>
+
+    <button class="welcome-btn" onclick="enterSite()">Entrar</button>
+</div>
+
+<!-- SOM -->
+<audio id="openSound" src="https://cdn.pixabay.com/audio/2023/03/15/audio_8f0b0c8c76.mp3"></audio>
+
+<!-- HOVER -->
+<div id="hover-zone"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+    <div class="logo">NovaDuo</div>
+    <div class="sidebar-divider"></div>
+
+    <ul>
+        <li onclick="openPage('welcome')"><i class="fa-solid fa-angle-left"></i> Voltar</li>
+        <li onclick="openPage('home')"><i class="fa-solid fa-house"></i> Home</li>
+        <li onclick="openPage('sobre')"><i class="fa-solid fa-user-gear"></i> Sobre</li>
+        <li onclick="openPage('servicos')"><i class="fa-solid fa-laptop-code"></i> Serviços</li>
+        <li onclick="openPage('contato')"><i class="fa-solid fa-paper-plane"></i> Contato</li>
+    </ul>
+</div>
+
+<!-- CONTEÚDO -->
+<div id="content">
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+        <h1 class="title">Bem-vindo à NovaDuo</h1>
+        <div class="section-divider"></div>
+
+        <div class="card-wrapper">
+            <p class="subtitle">A fusão perfeita entre design moderno e tecnologia de alto nível.</p>
+
+            <div class="card">🔹 Desenvolvimento de sites premium</div>
+            <div class="card">🔹 Identidade visual completa</div>
+            <div class="card">🔹 Criação de artes profissionais</div>
+        </div>
+
+        <div class="card-wrapper">
+            <h2 style="font-size:24px;margin-bottom:15px;">Por que escolher a NovaDuo?</h2>
+            <div class="card">✔ Entregas rápidas</div>
+            <div class="card">✔ Design futurista</div>
+            <div class="card">✔ Originalidade total</div>
+            <div class="card">✔ Suporte direto</div>
+        </div>
+    </div>
+
+    <!-- SOBRE -->
+    <div id="sobre" class="page">
+        <h1 class="title">Sobre Nós</h1>
+        <div class="section-divider"></div>
+
+        <div class="card-wrapper">
+            <p class="subtitle">Somos uma dupla especializada em web design, branding e design digital.</p>
+
+            <div class="card">🎯 Objetivo: elevar o nível visual das marcas</div>
+            <div class="card">👨‍💻 Web design avançado</div>
+            <div class="card">🎨 GFX, logos e banners</div>
+        </div>
+    </div>
+
+    <!-- SERVIÇOS -->
+    <div id="servicos" class="page">
+        <h1 class="title">Serviços</h1>
+        <div class="section-divider"></div>
+
+        <div class="card-wrapper">
+            <h2 style="font-size:24px;margin-bottom:12px;">Web Design</h2>
+            <div class="card">💻 Sites modernos e rápidos</div>
+            <div class="card">⚙ Painéis administrativos</div>
+            <div class="card">🔧 Manutenção e otimização</div>
+        </div>
+    </div>
+
+    <!-- CONTATO -->
+    <div id="contato" class="page">
+        <h1 class="title">Contato</h1>
+        <div class="section-divider"></div>
+
+        <div class="card-wrapper">
+            <div class="card">📩 Email: contato@novaduo.com</div>
+            <div class="card">📷 Instagram: @novaduo</div>
+            <div class="card">📞 WhatsApp: (XX) XXXXX-XXXX</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const hoverZone = document.getElementById("hover-zone");
+    const content = document.getElementById("content");
+    const welcome = document.getElementById("welcome-page");
+    const sound = document.getElementById("openSound");
+
+    hoverZone.addEventListener("mousemove", () => {
+        if (!sidebar.classList.contains("open")){
+            sound.currentTime = 0;
+            sound.play();
+        }
+        sidebar.classList.add("open");
+    });
+
+    sidebar.addEventListener("mouseleave", ()=>{
+        sidebar.classList.remove("open");
+    });
+
+    function enterSite(){
+        welcome.style.display="none";
+        content.style.display="block";
+    }
+
+    function openPage(id){
+        if(id === "welcome"){
+            content.style.display="none";
+            welcome.style.display="flex";
+            return;
+        }
+
+        document.querySelectorAll(".page").forEach(p=>{
+            p.classList.remove("active");
+        });
+
+        setTimeout(()=>{
+            document.getElementById(id).classList.add("active");
+        },10);
+    }
+</script>
+
+</body>
+</html>
